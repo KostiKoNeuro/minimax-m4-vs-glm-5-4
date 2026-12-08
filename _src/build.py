@@ -74,6 +74,24 @@ def copy_games():
         shutil.copy2(SET / folder / "prompt.md", ROOT / "prompts" / f"{key}.ru.md")
 
 
+def sp_btn(small=False):
+    label = "?" if small else rl("Показать результаты", "Show the results")
+    return f'<button class="sp-btn{" sm" if small else ""}" type="button" data-reveal aria-label="Показать результаты / Show the results">{label}</button>'
+
+
+SPOILER = """<style>
+.sp{position:relative}.sp-btn{display:none}
+html:not(.scores-on) .win{display:none}
+html:not(.scores-on) .sp>:not(.sp-btn){visibility:hidden}
+html:not(.scores-on) .sp-btn{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;margin:0;padding:6px 10px;border:1px dashed #141414;border-radius:4px;background:repeating-linear-gradient(135deg,#FBF7EF 0 10px,#F4EDE1 10px 20px);color:#141414;font:800 15px/1.2 Manrope,sans-serif;cursor:pointer;text-align:center}
+html:not(.scores-on) .sp-btn:hover{background:#141414;color:#F4EDE1}
+html:not(.scores-on) div.sp{min-height:56px}
+</style>
+<script>(()=>{const r=document.documentElement,k='kk-results-mmglm';
+try{if(sessionStorage.getItem(k)==='1')r.classList.add('scores-on')}catch{}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reveal]')){r.classList.add('scores-on');try{sessionStorage.setItem(k,'1')}catch{}}});})();</script>"""
+
+
 def rl(ru, en):
     return f'<span class="l-ru">{ru}</span><span class="l-en">{en}</span>'
 
@@ -108,7 +126,7 @@ def metrics(n, k):
 def side(n, k, shot, note, keys, buttons):
     href = buttons[0][0]
     btns = "".join(f'<a class="btn{" ghost" if i else ""}" data-local href="{u}">{t} ↗</a>' for i, (u, t) in enumerate(buttons))
-    win = f' · <b>{rl("победа в тесте", "won this test")}</b>' if WIN[n] == k else ""
+    win = f'<b class="win"> · {rl("победа в тесте", "won this test")}</b>' if WIN[n] == k else ""
     return f'''
     <div class="side {k}">
       {who(k)}
@@ -186,7 +204,7 @@ def tests():
                rl("<kbd>C</kbd> гулять самому · <kbd>WASD</kbd> и мышь · <kbd>E</kbd> бросить еду · нужен интернет",
                   "<kbd>C</kbd> free walk · <kbd>WASD</kbd> and mouse · <kbd>E</kbd> throw food · needs internet"),
                [("4-zoo/glm/", play)])
-    h2h = f'<p class="small">{rl("Ещё 40 матчей без камеры: Avalanche выиграл 22, Frostbite 17, одна ничья.", "40 more matches off camera: Avalanche won 22, Frostbite 17, one draw.")}</p>'
+    h2h = f'<p class="small sp"><span>{rl("Ещё 40 матчей без камеры: Avalanche выиграл 22, Frostbite 17, одна ничья.", "40 more matches off camera: Avalanche won 22, Frostbite 17, one draw.")}</span>{sp_btn(True)}</p>'
     return "\n".join([
         test(1, "1-sled", "stopwatch", m((1, "браузерная игра", "browser game")), rl("Санки с горы", "Snow tube downhill"),
              rl("Спуск на ватрушке: деревья, снеговики, лыжники, трамплины и смешные падения.", "A snow tube ride: trees, snowmen, skiers, jumps and funny crashes."), t1),
@@ -210,7 +228,7 @@ def table():
     rows = ""
     for n in (1, 2, 3, 4):
         cells = "".join(f'<td class="sep">{clock(DATA[n][k][0])}</td><td>{usd(DATA[n][k][1])}</td>' for k in "qh")
-        rows += f'<tr><th scope="row"><span class="n">0{n}</span>{nm[n]}</th>{cells}<td class="sep">{M[WIN[n]]["name"]}</td></tr>'
+        rows += f'<tr><th scope="row"><span class="n">0{n}</span>{nm[n]}</th>{cells}<td class="sep sp"><span>{M[WIN[n]]["name"]}</span>{sp_btn(True)}</td></tr>'
     foot = "".join(f'<td class="sep">{clock(TOTAL[k][0])}</td><td>≈{usd(TOTAL[k][1], 1)}</td>' for k in "qh")
     sub = f'<th scope="col" class="sep">{rl("Время", "Time")}</th><th scope="col">{rl("Цена", "Cost")}</th>'
     mob = ""
@@ -222,7 +240,7 @@ def table():
     <thead><tr><th></th><th colspan="2" class="g q sep">MiniMax M4</th><th colspan="2" class="g h sep">GLM-5.4</th><th></th></tr>
     <tr><th scope="col">{rl("Тест", "Test")}</th>{sub}{sub}<th scope="col" class="sep">{rl("Победитель", "Winner")}</th></tr></thead>
     <tbody>{rows}</tbody>
-    <tfoot><tr><th scope="row">{rl("Итого", "Total")}</th>{foot}<td class="sep">2 : 2</td></tr></tfoot>
+    <tfoot><tr><th scope="row">{rl("Итого", "Total")}</th>{foot}<td class="sep sp"><span>2 : 2</span>{sp_btn(True)}</td></tr></tfoot>
   </table></div>'''
 
 
@@ -239,11 +257,11 @@ def hero():
     <h1 class="duel-h1"><span class="mq">MiniMax M4</span><em>vs</em><span class="mh">GLM-5.4</span></h1>
     <p class="lead">{rl("Две новые китайские нейросети и четыре задания. Обе работали в Claude Code, на тест один промпт, лимит $10 и 3 часа. Всё можно открыть и потыкать прямо здесь.",
                          "Two new Chinese models and four tasks. Both worked inside Claude Code, one prompt per test, a limit of $10 and 3 hours. Try every result right here.")}</p>
-    <p class="mverdict"><b style="white-space:nowrap">2:2</b> {verdict} <a href="#numbers">{rl("Замеры", "Numbers")} ↓</a></p>
+    <p class="mverdict sp"><span><b style="white-space:nowrap">2:2</b> {verdict} <a href="#numbers">{rl("Замеры", "Numbers")} ↓</a></span>{sp_btn()}</p>
   </div>
   <aside class="duelcard">
     <div class="cap">{rl("Итог четырёх тестов", "Four tests in total")}</div>{tots}
-    <div class="verdict"><b style="white-space:nowrap">2:2</b><span>{verdict}</span></div>
+    <div class="verdict sp"><b style="white-space:nowrap">2:2</b><span>{verdict}</span>{sp_btn()}</div>
   </aside>
 </section>'''
 
@@ -270,6 +288,7 @@ def page():
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+{SPOILER}
 </head>
 <body><main>
 <header class="top">
@@ -321,12 +340,18 @@ Two new Chinese models, the same prompts, both working as agents inside Claude C
 
 > Русский: все игры открываются прямо в браузере по ссылке выше. Промпты в папке [`prompts/`](prompts/).
 
-| # | Test | MiniMax M4 | GLM-5.4 | Winner |
-|---|---|---|---|---|
-| 1 | Snow tube downhill | [play](1-sled/minimax/) | [play](1-sled/glm/) | MiniMax M4 |
-| 2 | Our own GTA | [play](2-gta/minimax/) · [before the fix](2-gta/minimax-v1/) | [play](2-gta/glm/) | MiniMax M4 |
-| 3 | Snowball bot battle | [Frostbite](3-bots/arena/bots/minimax.js) | [Avalanche](3-bots/arena/bots/glm.js) · [watch]({ARENA}) | GLM-5.4 |
-| 4 | Alien zoo | [play](4-zoo/minimax/) | [play](4-zoo/glm/) | GLM-5.4 |
+| # | Test | MiniMax M4 | GLM-5.4 |
+|---|---|---|---|
+| 1 | Snow tube downhill | [play](1-sled/minimax/) | [play](1-sled/glm/) |
+| 2 | Our own GTA | [play](2-gta/minimax/) · [before the fix](2-gta/minimax-v1/) | [play](2-gta/glm/) |
+| 3 | Snowball bot battle | [Frostbite](3-bots/arena/bots/minimax.js) | [Avalanche](3-bots/arena/bots/glm.js) · [watch]({ARENA}) |
+| 4 | Alien zoo | [play](4-zoo/minimax/) | [play](4-zoo/glm/) |
+
+<details><summary>Results (spoiler)</summary>
+
+2:2. Snow tube and GTA: MiniMax M4. Bot battle and zoo: GLM-5.4.
+
+</details>
 
 ## Time and cost
 

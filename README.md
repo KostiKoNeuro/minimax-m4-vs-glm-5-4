@@ -9,12 +9,18 @@ Two new Chinese models, the same prompts, both working as agents inside Claude C
 
 > Русский: все игры открываются прямо в браузере по ссылке выше. Промпты в папке [`prompts/`](prompts/).
 
-| # | Test | MiniMax M4 | GLM-5.4 | Winner |
-|---|---|---|---|---|
-| 1 | Snow tube downhill | [play](1-sled/minimax/) | [play](1-sled/glm/) | MiniMax M4 |
-| 2 | Our own GTA | [play](2-gta/minimax/) · [before the fix](2-gta/minimax-v1/) | [play](2-gta/glm/) | MiniMax M4 |
-| 3 | Snowball bot battle | [Frostbite](3-bots/arena/bots/minimax.js) | [Avalanche](3-bots/arena/bots/glm.js) · [watch](3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4) | GLM-5.4 |
-| 4 | Alien zoo | [play](4-zoo/minimax/) | [play](4-zoo/glm/) | GLM-5.4 |
+| # | Test | MiniMax M4 | GLM-5.4 |
+|---|---|---|---|
+| 1 | Snow tube downhill | [play](1-sled/minimax/) | [play](1-sled/glm/) |
+| 2 | Our own GTA | [play](2-gta/minimax/) · [before the fix](2-gta/minimax-v1/) | [play](2-gta/glm/) |
+| 3 | Snowball bot battle | [Frostbite](3-bots/arena/bots/minimax.js) | [Avalanche](3-bots/arena/bots/glm.js) · [watch](3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4) |
+| 4 | Alien zoo | [play](4-zoo/minimax/) | [play](4-zoo/glm/) |
+
+<details><summary>Results (spoiler)</summary>
+
+2:2. Snow tube and GTA: MiniMax M4. Bot battle and zoo: GLM-5.4.
+
+</details>
 
 ## Time and cost
 
