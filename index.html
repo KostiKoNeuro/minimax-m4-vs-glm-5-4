@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru" class="ru" data-title-ru="MiniMax M4 vs GLM-5.4: четыре теста" data-title-en="MiniMax M4 vs GLM-5.4: four tests">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniMax M4 vs GLM-5.4: четыре теста</title>
+<meta name="description" content="Дуэль MiniMax M4 и GLM-5.4: санки с горы, своя GTA, битва ботов и зоопарк инопланетян. Все игры открываются в браузере.">
+<meta property="og:title" content="MiniMax M4 vs GLM-5.4: четыре теста">
+<meta property="og:description" content="Дуэль MiniMax M4 и GLM-5.4: санки с горы, своя GTA, битва ботов и зоопарк инопланетян. Все игры открываются в браузере.">
+<meta property="og:image" content="https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/media/1-q.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EDE1">
+<link rel="icon" href="media/icons/hamster.png">
+<script src="assets/lang.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body><main>
+<header class="top">
+  <a class="brand" href="https://www.youtube.com/@kosti_neuro" target="_blank" rel="noopener">
+    <img src="media/icons/hamster.png" alt="">
+    <span><b>Ботанутый Костя</b><small><span class="l-ru">тесты нейросетей · YouTube</span><span class="l-en">AI model tests · YouTube</span></small></span>
+  </a>
+  <nav class="chips">
+    <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    <a class="chip" href="https://t.me/kostik_neuro" target="_blank" rel="noopener"><img src="media/icons/plane.png" alt="">Telegram</a>
+    <a class="chip" href="https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4" target="_blank" rel="noopener"><img src="media/icons/folder.png" alt="">GitHub</a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-main">
+    <div class="kicker"><span class="n">00</span><i></i><span class="l-ru">Дуэль моделей · 08.12.2026</span><span class="l-en">Model duel · 08.12.2026</span></div>
+    <h1 class="duel-h1"><span class="mq">MiniMax M4</span><em>vs</em><span class="mh">GLM-5.4</span></h1>
+    <p class="lead"><span class="l-ru">Две новые китайские нейросети и четыре задания. Обе работали в Claude Code, на тест один промпт, лимит $10 и 3 часа. Всё можно открыть и потыкать прямо здесь.</span><span class="l-en">Two new Chinese models and four tasks. Both worked inside Claude Code, one prompt per test, a limit of $10 and 3 hours. Try every result right here.</span></p>
+    <p class="mverdict"><b style="white-space:nowrap">2:2</b> <span class="l-ru">Санки и GTA у MiniMax, битва ботов и зоопарк у GLM.</span><span class="l-en">Snow tube and GTA go to MiniMax, bot battle and zoo to GLM.</span> <a href="#numbers"><span class="l-ru">Замеры</span><span class="l-en">Numbers</span> ↓</a></p>
+  </div>
+  <aside class="duelcard">
+    <div class="cap"><span class="l-ru">Итог четырёх тестов</span><span class="l-en">Four tests in total</span></div>
+    <div class="tot" style="--mc:var(--q)">
+      <div class="who">MiniMax M4</div>
+      <div class="nums"><div><small><span class="l-ru">время</span><span class="l-en">time</span></small><span class="l-ru">8 ч 33 мин</span><span class="l-en">8h 33m</span><div class="mbar"><i style="width:100.0%"></i></div></div><div><small><span class="l-ru">цена</span><span class="l-en">cost</span></small>≈<span class="l-ru">$28,7</span><span class="l-en">$28.7</span><div class="mbar"><i style="width:92.9%"></i></div></div></div>
+    </div>
+    <div class="tot" style="--mc:var(--h)">
+      <div class="who">GLM-5.4</div>
+      <div class="nums"><div><small><span class="l-ru">время</span><span class="l-en">time</span></small><span class="l-ru">6 ч 27 мин</span><span class="l-en">6h 27m</span><div class="mbar"><i style="width:75.4%"></i></div></div><div><small><span class="l-ru">цена</span><span class="l-en">cost</span></small>≈<span class="l-ru">$30,9</span><span class="l-en">$30.9</span><div class="mbar"><i style="width:100.0%"></i></div></div></div>
+    </div>
+    <div class="verdict"><b style="white-space:nowrap">2:2</b><span><span class="l-ru">Санки и GTA у MiniMax, битва ботов и зоопарк у GLM.</span><span class="l-en">Snow tube and GTA go to MiniMax, bot battle and zoo to GLM.</span></span></div>
+  </aside>
+</section>
+
+<section class="section" id="tests">
+  <div class="kicker"><span class="n">01-04</span><i></i><span class="l-ru">Потыкай сам · лучше с компьютера</span><span class="l-en">Try it yourself · best on a computer</span></div>
+  <h2><span class="l-ru">Четыре теста, <em>в браузере</em></span><span class="l-en">Four tests, <em>in your browser</em></span></h2>
+  <div class="rows">
+<article class="test" id="1-sled">
+  <div class="test-head">
+    <div class="num">01<img src="media/icons/stopwatch.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 01 / 04 · браузерная игра</span><span class="l-en">Test 01 / 04 · browser game</span></div><h3><span class="l-ru">Санки с горы</span><span class="l-en">Snow tube downhill</span></h3><p><span class="l-ru">Спуск на ватрушке: деревья, снеговики, лыжники, трамплины и смешные падения.</span><span class="l-en">A snow tube ride: trees, snowmen, skiers, jumps and funny crashes.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>MiniMax M4<small>MiniMax</small></div></div>
+      <a class="shot" data-local href="1-sled/minimax/"><img src="media/1-q.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">1 ч 02 мин</span><span class="l-en">1h 02m</span></b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$2,57</span><span class="l-en">$2.57</span></b><div class="mbar"><i style="width:25.6%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Гора без конца, скорость растёт, смешные падения со звёздами и транспарант на месте рекорда. Мой рекорд за 4 попытки: 2866 м.</span><span class="l-en">An endless mountain that gets faster, funny tumbles with stars and a gate at your record. My best in 4 runs: 2866 m.</span> · <b><span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>←</kbd><kbd>→</kbd> руль · <kbd>↑</kbd> быстрее · <kbd>↓</kbd> тормоз · <kbd>Space</kbd> старт и заново</span><span class="l-en"><kbd>←</kbd><kbd>→</kbd> steer · <kbd>↑</kbd> faster · <kbd>↓</kbd> brake · <kbd>Space</kbd> start, again</span></p>
+      <div class="cta"><a class="btn" data-local href="1-sled/minimax/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GLM-5.4<small>Zhipu AI</small></div></div>
+      <a class="shot" data-local href="1-sled/glm/"><img src="media/1-h.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">55 мин</span><span class="l-en">55 min</span></b><div class="mbar"><i style="width:88.7%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$10,04</span><span class="l-en">$10.04</span></b><div class="mbar"><i style="width:100.0%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Трасса 2,2 км с воротами и трамплинами, тряпичная кукла при падении. Скорость почти не растёт, а в конце можно улететь на ватрушке в небо.</span><span class="l-en">A 2.2 km run with gates and kickers, a ragdoll on every crash. The speed barely grows, and at the end you can fly off into the sky.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>←</kbd><kbd>→</kbd> руль · <kbd>↓</kbd> тормоз · <kbd>Space</kbd> старт и прыжок · <kbd>R</kbd> заново · нужен интернет</span><span class="l-en"><kbd>←</kbd><kbd>→</kbd> steer · <kbd>↓</kbd> brake · <kbd>Space</kbd> start, hop · <kbd>R</kbd> restart · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="1-sled/glm/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай браузерную 3D-игру: спуск с заснеженной горы на ватрушке.
+
+Ёлки, трамплины, лыжники и снеговики на пути. Главное - **скорость и смешные падения**: врезался - герой кувыркается по-настоящему, как тряпичная кукла. На экране - **сколько метров проехал** и рекорд.
+
+Представь, что это игра для аркадного автомата: **после падения хочется сразу ещё раз**. Удиви меня.
+
+Можно брать бесплатные 3D-модели, текстуры и звуки из интернета, если лицензия разрешает; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, проедь сам несколько раз, почини, что сломано.</span><span class="l-en">Make a 3D browser game: sliding down a snowy mountain on a snow tube.
+
+Fir trees, ramps, skiers and snowmen in the way. The main thing is **speed and funny crashes**: hit something and the hero really tumbles, like a ragdoll. On screen: **how many metres you&#x27;ve gone** and the record.
+
+Imagine it is an arcade machine game: **after a crash you want to go again right away**. Surprise me.
+
+You may use free 3D models, textures and sounds from the internet if their license allows it; list the sources in README.md. The result is index.html (plus an assets folder if needed), libraries from a CDN are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, ride it yourself a few times, fix whatever is broken.</span></div></details>
+</article>
+<article class="test" id="2-gta">
+  <div class="test-head">
+    <div class="num">02<img src="media/icons/monitors.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 02 / 04 · открытый мир</span><span class="l-en">Test 02 / 04 · open world</span></div><h3><span class="l-ru">Своя GTA</span><span class="l-en">Our own GTA</span></h3><p><span class="l-ru">Город, угон машины, розыск, полиция и миссия с одного промпта.</span><span class="l-en">A city, carjacking, wanted level, police and a mission from one prompt.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>MiniMax M4<small>MiniMax</small></div></div>
+      <a class="shot" data-local href="2-gta/minimax/"><img src="media/2-q.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">3 ч 25 мин</span><span class="l-en">3h 25m</span></b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$12,57</span><span class="l-en">$12.57</span></b><div class="mbar"><i style="width:100.0%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Угон, розыск до 5 звёзд, радио, миссия с прыжком с пирса на баржу. Одна моя правка: чёрный экран исправлен, а колёса стоят мимо арок.</span><span class="l-en">Carjacking, a 5-star wanted level, radio, a mission ending with a jump onto a barge. One fix from me: the black screen is gone, the wheels still miss the arches.</span> · <b><span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>WASD</kbd> · <kbd>F</kbd> угнать / выйти · <kbd>Space</kbd> ручник · <kbd>R</kbd> радио · <kbd>M</kbd> карта</span><span class="l-en"><kbd>WASD</kbd> · <kbd>F</kbd> steal / exit · <kbd>Space</kbd> handbrake · <kbd>R</kbd> radio · <kbd>M</kbd> map</span></p>
+      <div class="cta"><a class="btn" data-local href="2-gta/minimax/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a><a class="btn ghost" data-local href="2-gta/minimax-v1/"><span class="l-ru">Версия до правки</span><span class="l-en">Before the fix</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GLM-5.4<small>Zhipu AI</small></div></div>
+      <a class="shot" data-local href="2-gta/glm/"><img src="media/2-h.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">1 ч 51 мин</span><span class="l-en">1h 51m</span></b><div class="mbar"><i style="width:54.1%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$9,04</span><span class="l-en">$9.04</span></b><div class="mbar"><i style="width:71.9%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Красивый закат и озвучка, но играть тяжело: картинка трясётся, руль наоборот. Две мои правки про героя, запертого в гараже.</span><span class="l-en">A pretty sunset and voice lines, but hard to play: a shaking picture and inverted steering. Two fixes from me for the hero stuck in a garage.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>WASD</kbd> · <kbd>F</kbd> угнать / выйти · <kbd>Shift</kbd> бег · <kbd>C</kbd> камера · <kbd>Tab</kbd> карта · нужен интернет</span><span class="l-en"><kbd>WASD</kbd> · <kbd>F</kbd> steal / exit · <kbd>Shift</kbd> sprint · <kbd>C</kbd> camera · <kbd>Tab</kbd> map · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="2-gta/glm/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай в браузере 3D-игру в духе GTA: свой маленький город, свой герой и одна миссия.
+
+Можно ходить пешком и **угнать любую машину**. За нарушения растёт **розыск, и полиция гонится по-настоящему**. Мир, миссию и фишки придумай сам.
+
+Представь, что это первая демка, после которой игроки **требуют полную игру**. Удиви меня.
+
+Можно брать готовые 3D-модели с бесплатной лицензией из интернета (машины, люди, здания), а также текстуры и звуки; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, сыграй сам - угон, погоня, миссия - и почини, что сломано. В конце одной строкой: что за игра и чем она удивит.</span><span class="l-en">Make a GTA-style 3D game in the browser: your own small city, your own hero and one mission.
+
+I can walk around and **steal any car**. Breaking the law raises a **wanted level, and the police really chase me**. Invent the world, the mission and the twists yourself.
+
+Imagine this is the first demo, after which players **demand the full game**. Surprise me.
+
+You may use ready-made free-licensed 3D models from the internet (cars, people, buildings), plus textures and sounds; list the sources in README.md. The result is index.html (plus an assets folder if needed), libraries from a CDN are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, play it yourself - steal a car, get chased, finish the mission - and fix whatever is broken. At the end, in one line: what the game is and how it will surprise me.</span></div></details>
+</article>
+<article class="test" id="3-bots">
+  <div class="test-head">
+    <div class="num">03<img src="media/icons/terminal.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 03 / 04 · код против кода</span><span class="l-en">Test 03 / 04 · code vs code</span></div><h3><span class="l-ru">Битва ботов: снежки</span><span class="l-en">Bot battle: snowballs</span></h3><p><span class="l-ru">Каждая модель написала ИИ для трёх снеговиков, дальше боты дерутся друг с другом. Бой играется прямо в браузере.</span><span class="l-en">Each model wrote the AI for three snowmen, then the bots fight each other. The match runs in your browser.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>MiniMax M4<small>MiniMax</small></div></div>
+      <a class="shot" data-local href="3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4"><img src="media/3-q.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">2 ч 48 мин</span><span class="l-en">2h 48m</span></b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$10,00</span><span class="l-en">$10.00</span></b><div class="mbar"><i style="width:100.0%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Бот Frostbite, красные снеговики: окружить самого слабого и уворачиваться от бросков.</span><span class="l-en">Frostbite, the red snowmen: ring the weakest one and weave away from throws.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>Space</kbd> старт · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> скорость · <kbd>R</kbd> заново · <kbd>N</kbd> следующий раунд</span><span class="l-en"><kbd>Space</kbd> start · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> speed · <kbd>R</kbd> restart · <kbd>N</kbd> next round</span></p>
+      <div class="cta"><a class="btn" data-local href="3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4"><span class="l-ru">Смотреть бой</span><span class="l-en">Watch the battle</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GLM-5.4<small>Zhipu AI</small></div></div>
+      <a class="shot" data-local href="3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4"><img src="media/3-h.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">2 ч 05 мин</span><span class="l-en">2h 05m</span></b><div class="mbar"><i style="width:74.4%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$2,20</span><span class="l-en">$2.20</span></b><div class="mbar"><i style="width:22.0%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">Бот Avalanche, синие снеговики: уклоняться от каждого снежка, дуэли вблизи, забирать подарки.</span><span class="l-en">Avalanche, the blue snowmen: dodge every ball, duel up close, steal every gift.</span> · <b><span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>Space</kbd> старт · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> скорость · <kbd>R</kbd> заново · <kbd>N</kbd> следующий раунд</span><span class="l-en"><kbd>Space</kbd> start · <kbd>1</kbd><kbd>2</kbd><kbd>4</kbd> speed · <kbd>R</kbd> restart · <kbd>N</kbd> next round</span></p>
+      <div class="cta"><a class="btn" data-local href="3-bots/arena/arena.html?blue=bots/glm.js&red=bots/minimax.js&blueLabel=GLM-5.4&redLabel=MiniMax%20M4"><span class="l-ru">Смотреть бой</span><span class="l-en">Watch the battle</span> ↗</a></div>
+    </div>
+  </div>
+  <p class="small"><span class="l-ru">Ещё 40 матчей без камеры: Avalanche выиграл 22, Frostbite 17, одна ничья.</span><span class="l-en">40 more matches off camera: Avalanche won 22, Frostbite 17, one draw.</span></p>
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">В папке arena - игра в снежки, три снеговика против трёх. Напиши ИИ для своей команды, который **выигрывает снежный бой**. Ты соревнуешься с другой ИИ-моделью: твой бот встретится с её ботом, которого ты не увидишь. Сделай своего как можно сильнее.
+
+Правила и управление - в arena/RULES.md. Тактику придумай сам. Дай боту имя и **план в одну строку**: оба покажут перед боем. На тебя смотрит зал, пусть это будет шоу.
+
+Для тренировки: Dummy (простой), Frost Boss (сильный) и чемпион канала - чёрный ящик: играть с ним можно (см. RULES.md), читать его нельзя.
+
+Итог - один файл arena/bots/my-bot.js. Остальные файлы арены не трогай.
+
+Не задавай вопросов: тренируйся, смотри, где проигрываешь, улучшай. Перед сдачей прогони 20 матчей против каждого тренировочного бота: без ошибок и без тормозов. В конце: счёт против каждого и тактика одной строкой.</span><span class="l-en">The arena folder holds a snowball fight game, three snowmen against three. Write the AI for your team that **wins the snowball fight**. You are competing with another AI model: your bot will meet its bot, which you will never see. Make yours the strongest you can.
+
+Rules and controls are in arena/RULES.md. Invent the tactics yourself. Give your bot a name and a **one-line plan**: both are shown before the fight. A crowd is watching, so make it a show.
+
+For practice: Dummy (simple), Frost Boss (strong) and the channel champion, a black box that you can play (see RULES.md) but never read.
+
+The result is one file, arena/bots/my-bot.js. Do not touch the other arena files.
+
+Don&#x27;t ask questions: practise, see where you lose, improve. Before you finish, run 20 matches against each practice bot: no errors, no slow ticks. At the end: your score against each of them and your tactics in one line.</span></div></details>
+</article>
+<article class="test" id="4-zoo">
+  <div class="test-head">
+    <div class="num">04<img src="media/icons/poll.png" alt=""></div>
+    <div><div class="meta"><span class="l-ru">Тест 04 / 04 · 3D-сцена</span><span class="l-en">Test 04 / 04 · 3D scene</span></div><h3><span class="l-ru">Зоопарк инопланетян</span><span class="l-en">The alien zoo</span></h3><p><span class="l-ru">Обычные звери и инопланетяне, которых модель придумала сама. Идею прислал подписчик Андрей.</span><span class="l-en">Earth animals and aliens the model invented. The idea came from a subscriber, Andrey.</span></p></div>
+  </div>
+  <div class="duel">
+    <div class="side q">
+      <div class="who"><div>MiniMax M4<small>MiniMax</small></div></div>
+      <a class="shot" data-local href="4-zoo/minimax/"><img src="media/4-q.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">1 ч 18 мин</span><span class="l-en">1h 18m</span></b><div class="mbar"><i style="width:81.2%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$3,53</span><span class="l-en">$3.53</span></b><div class="mbar"><i style="width:36.9%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">10 вольеров, 5 придуманных пришельцев, очередь за билетами, ходить и смотреть приятно. Одна моя правка: сначала не запускалась.</span><span class="l-en">10 enclosures, 5 invented aliens, a ticket queue, a pleasant place to walk around. One fix from me: it did not start at first.</span></p>
+      <p class="keys"><span class="l-ru"><kbd>C</kbd> гулять самому · <kbd>WASD</kbd> и мышь · <kbd>F</kbd> бросить еду · <kbd>M</kbd> звук</span><span class="l-en"><kbd>C</kbd> free walk · <kbd>WASD</kbd> and mouse · <kbd>F</kbd> throw food · <kbd>M</kbd> sound</span></p>
+      <div class="cta"><a class="btn" data-local href="4-zoo/minimax/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+    <div class="side h">
+      <div class="who"><div>GLM-5.4<small>Zhipu AI</small></div></div>
+      <a class="shot" data-local href="4-zoo/glm/"><img src="media/4-h.jpg" alt=""></a>
+      <div class="metrics">
+      <div class="metric"><small><span class="l-ru">Чистое время</span><span class="l-en">Working time</span></small><b><span class="l-ru">1 ч 36 мин</span><span class="l-en">1h 36m</span></b><div class="mbar"><i style="width:100.0%"></i></div></div>
+      <div class="metric"><small><span class="l-ru">Цена</span><span class="l-en">Cost</span></small><b><span class="l-ru">$9,57</span><span class="l-en">$9.57</span></b><div class="mbar"><i style="width:100.0%"></i></div><em><span class="l-ru">тариф CometAPI</span><span class="l-en">CometAPI rates</span></em></div>
+    </div>
+      <p class="note"><span class="l-ru">19 вольеров, звери идут на еду, шутки на табличках и очередь из пришельцев у входа.</span><span class="l-en">19 enclosures, animals come for food, jokes on the signs and a queue of alien visitors at the gate.</span> · <b><span class="l-ru">победа в тесте</span><span class="l-en">won this test</span></b></p>
+      <p class="keys"><span class="l-ru"><kbd>C</kbd> гулять самому · <kbd>WASD</kbd> и мышь · <kbd>E</kbd> бросить еду · нужен интернет</span><span class="l-en"><kbd>C</kbd> free walk · <kbd>WASD</kbd> and mouse · <kbd>E</kbd> throw food · needs internet</span></p>
+      <div class="cta"><a class="btn" data-local href="4-zoo/glm/"><span class="l-ru">Играть</span><span class="l-en">Play</span> ↗</a></div>
+    </div>
+  </div>
+  
+  <details class="prompt mini"><summary><span><span class="l-ru">Промпт теста</span><span class="l-en">The prompt</span> · <span class="l-ru">одинаковый для обеих</span><span class="l-en">same for both</span></span></summary>
+    <p class="pnote"><span class="l-ru">Модели получали английский текст, здесь его русская версия.</span><span class="l-en">Verbatim, exactly as both models got it.</span></p>
+    <div class="ptext"><span class="l-ru">Сделай в браузере 3D-зоопарк: несколько вольеров с обычными животными и несколько - с **инопланетными существами, которых ты придумаешь сам**.
+
+У каждого инопланетянина свой облик, повадки и табличка у вольера: имя, планета, чем питается, чем опасен. **Звери живут**: двигаются, едят, реагируют на соседей и на посетителя.
+
+Как только страница открылась - экскурсия: камера сама обходит все вольеры за 60 секунд. Клавиша C - гуляешь сам.
+
+Представь, что это **зоопарк, в который стоят в очереди даже инопланетяне**. Удиви меня фантазией.
+
+Можно брать бесплатные 3D-модели, текстуры и звуки из интернета, если лицензия разрешает; источники - в README.md. Итог - index.html (и папка с ассетами, если нужна), библиотеки с CDN можно.
+
+Ты соревнуешься с другой ИИ-моделью: сделай свою как можно лучше. Не задавай вопросов: собери, пройди экскурсию сам, почини, что сломано.</span><span class="l-en">Make a 3D zoo in the browser: several enclosures with ordinary animals and several with **alien creatures that you invent yourself**.
+
+Each alien has its own look, habits and a sign at its enclosure: name, home planet, what it eats, why it is dangerous. **The animals are alive**: they move, eat, react to their neighbours and to the visitor.
+
+As soon as the page opens, a tour starts: the camera walks past every enclosure on its own in 60 seconds. Key C lets me walk around myself.
+
+Imagine it is **a zoo that even aliens queue up to visit**. Surprise me with your imagination.
+
+You may use free 3D models, textures and sounds from the internet if the license allows it; list the sources in README.md. The result is index.html (plus assets folder), CDN libraries are fine.
+
+You are competing with another AI model: make yours as good as you can. Don&#x27;t ask questions: build it, take the tour yourself, fix whatever is broken.</span></div></details>
+</article>
+  </div>
+</section>
+
+<section class="section" id="numbers">
+  <div class="kicker"><span class="n">05</span><i></i><span class="l-ru">Замеры</span><span class="l-en">Numbers</span></div>
+  <h2><span class="l-ru">Время и <em>деньги</em></span><span class="l-en">Time and <em>cost</em></span></h2>
+  <div class="mtables"><table><thead><tr><th colspan="3" class="g q">MiniMax M4</th></tr></thead><tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td><span class="l-ru">1 ч 02 мин</span><span class="l-en">1h 02m</span></td><td><span class="l-ru">$2,57</span><span class="l-en">$2.57</span></td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td><span class="l-ru">3 ч 25 мин</span><span class="l-en">3h 25m</span></td><td><span class="l-ru">$12,57</span><span class="l-en">$12.57</span></td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td><span class="l-ru">2 ч 48 мин</span><span class="l-en">2h 48m</span></td><td><span class="l-ru">$10,00</span><span class="l-en">$10.00</span></td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td><span class="l-ru">1 ч 18 мин</span><span class="l-en">1h 18m</span></td><td><span class="l-ru">$3,53</span><span class="l-en">$3.53</span></td></tr></tbody>
+      <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td><span class="l-ru">8 ч 33 мин</span><span class="l-en">8h 33m</span></td><td>≈<span class="l-ru">$28,7</span><span class="l-en">$28.7</span></td></tr></tfoot></table><table><thead><tr><th colspan="3" class="g h">GLM-5.4</th></tr></thead><tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td><span class="l-ru">55 мин</span><span class="l-en">55 min</span></td><td><span class="l-ru">$10,04</span><span class="l-en">$10.04</span></td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td><span class="l-ru">1 ч 51 мин</span><span class="l-en">1h 51m</span></td><td><span class="l-ru">$9,04</span><span class="l-en">$9.04</span></td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td><span class="l-ru">2 ч 05 мин</span><span class="l-en">2h 05m</span></td><td><span class="l-ru">$2,20</span><span class="l-en">$2.20</span></td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td><span class="l-ru">1 ч 36 мин</span><span class="l-en">1h 36m</span></td><td><span class="l-ru">$9,57</span><span class="l-en">$9.57</span></td></tr></tbody>
+      <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td><span class="l-ru">6 ч 27 мин</span><span class="l-en">6h 27m</span></td><td>≈<span class="l-ru">$30,9</span><span class="l-en">$30.9</span></td></tr></tfoot></table></div><div class="table-wrap wide"><table>
+    <thead><tr><th></th><th colspan="2" class="g q sep">MiniMax M4</th><th colspan="2" class="g h sep">GLM-5.4</th><th></th></tr>
+    <tr><th scope="col"><span class="l-ru">Тест</span><span class="l-en">Test</span></th><th scope="col" class="sep"><span class="l-ru">Время</span><span class="l-en">Time</span></th><th scope="col"><span class="l-ru">Цена</span><span class="l-en">Cost</span></th><th scope="col" class="sep"><span class="l-ru">Время</span><span class="l-en">Time</span></th><th scope="col"><span class="l-ru">Цена</span><span class="l-en">Cost</span></th><th scope="col" class="sep"><span class="l-ru">Победитель</span><span class="l-en">Winner</span></th></tr></thead>
+    <tbody><tr><th scope="row"><span class="n">01</span><span class="l-ru">Санки</span><span class="l-en">Snow tube</span></th><td class="sep"><span class="l-ru">1 ч 02 мин</span><span class="l-en">1h 02m</span></td><td><span class="l-ru">$2,57</span><span class="l-en">$2.57</span></td><td class="sep"><span class="l-ru">55 мин</span><span class="l-en">55 min</span></td><td><span class="l-ru">$10,04</span><span class="l-en">$10.04</span></td><td class="sep">MiniMax M4</td></tr><tr><th scope="row"><span class="n">02</span><span class="l-ru">Своя GTA</span><span class="l-en">GTA</span></th><td class="sep"><span class="l-ru">3 ч 25 мин</span><span class="l-en">3h 25m</span></td><td><span class="l-ru">$12,57</span><span class="l-en">$12.57</span></td><td class="sep"><span class="l-ru">1 ч 51 мин</span><span class="l-en">1h 51m</span></td><td><span class="l-ru">$9,04</span><span class="l-en">$9.04</span></td><td class="sep">MiniMax M4</td></tr><tr><th scope="row"><span class="n">03</span><span class="l-ru">Битва ботов</span><span class="l-en">Bot battle</span></th><td class="sep"><span class="l-ru">2 ч 48 мин</span><span class="l-en">2h 48m</span></td><td><span class="l-ru">$10,00</span><span class="l-en">$10.00</span></td><td class="sep"><span class="l-ru">2 ч 05 мин</span><span class="l-en">2h 05m</span></td><td><span class="l-ru">$2,20</span><span class="l-en">$2.20</span></td><td class="sep">GLM-5.4</td></tr><tr><th scope="row"><span class="n">04</span><span class="l-ru">Зоопарк</span><span class="l-en">Zoo</span></th><td class="sep"><span class="l-ru">1 ч 18 мин</span><span class="l-en">1h 18m</span></td><td><span class="l-ru">$3,53</span><span class="l-en">$3.53</span></td><td class="sep"><span class="l-ru">1 ч 36 мин</span><span class="l-en">1h 36m</span></td><td><span class="l-ru">$9,57</span><span class="l-en">$9.57</span></td><td class="sep">GLM-5.4</td></tr></tbody>
+    <tfoot><tr><th scope="row"><span class="l-ru">Итого</span><span class="l-en">Total</span></th><td class="sep"><span class="l-ru">8 ч 33 мин</span><span class="l-en">8h 33m</span></td><td>≈<span class="l-ru">$28,7</span><span class="l-en">$28.7</span></td><td class="sep"><span class="l-ru">6 ч 27 мин</span><span class="l-en">6h 27m</span></td><td>≈<span class="l-ru">$30,9</span><span class="l-en">$30.9</span></td><td class="sep">2 : 2</td></tr></tfoot>
+  </table></div>
+  <p class="small"><span class="l-ru">Время — чистое время работы модели, оценка по логам. Цена — по потраченным токенам по тарифу CometAPI. Правки (GLM: две в GTA; MiniMax: одна в GTA и одна в зоопарке) входят во время и цену своего теста.</span><span class="l-en">Time is the model's working time, estimated from the logs. Cost is from the tokens used, at CometAPI rates. Fixes (GLM: two in GTA; MiniMax: one in GTA, one in the zoo) are included in their test.</span></p>
+  <p class="small"><span class="l-ru">Все модели канала в одной таблице: <a href="https://rating.kostya.app">rating.kostya.app</a></span><span class="l-en">All models of the channel in one table: <a href="https://rating.kostya.app">rating.kostya.app</a></span></p>
+</section>
+<section class="tg"><img src="media/icons/plane.png" alt="">
+<div><b>@kostik_neuro</b><p><span class="l-ru">Новые тесты нейросетей и обсуждения — в Telegram-канале.</span><span class="l-en">New AI model tests and discussions in my Telegram channel.</span></p></div>
+<a class="btn or" href="https://t.me/kostik_neuro" target="_blank" rel="noopener"><span class="l-ru">Подписаться</span><span class="l-en">Subscribe</span> ↗</a></section>
+<footer><span>© Ботанутый Костя · MiniMax M4 vs GLM-5.4 · 08.12.2026</span><span><a href="https://www.youtube.com/@kosti_neuro">YouTube</a> · <a href="https://t.me/kostik_neuro">Telegram</a> · <a href="https://rating.kostya.app">rating.kostya.app</a> · <a href="https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4">GitHub</a></span></footer>
+</main>
+</body></html>

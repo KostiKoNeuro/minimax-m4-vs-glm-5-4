@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORT SABLE — a small crime sandbox</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topright">
+    <div id="clock">19:24</div>
+    <div id="district">Southside</div>
+    <div id="stars" aria-label="wanted level"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="money">$0</div>
+  </div>
+  <div id="objective" class="hidden"></div>
+  <div id="subtitle" class="hidden"></div>
+  <div id="bigtitle" class="hidden"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <div id="speedo"><div id="speednum">0</div><div id="speedunit">km/h</div><div id="carname"></div><div id="damage"><b></b></div></div>
+  <canvas id="minimap" width="220" height="220"></canvas>
+  <div id="health"><b></b></div>
+  <div id="busted"><b>BUSTED</b><i><u></u></i></div>
+  <div id="radio" class="hidden"></div>
+  <div id="help" class="hidden"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="fade"></div>
+
+<div id="loading">
+  <div class="logo">PORT&nbsp;SABLE</div>
+  <div class="tag">a very small city with very big problems</div>
+  <div class="bar"><b id="loadbar"></b></div>
+  <div id="loadtext">Loading…</div>
+</div>
+
+<div id="title" class="screen hidden">
+  <div class="logo">PORT&nbsp;SABLE</div>
+  <div class="tag">a very small city with very big problems</div>
+  <div class="menu">
+    <button id="btn-start">▶ START</button>
+  </div>
+  <div class="controls">
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move / drive</div>
+    <div><kbd>Mouse</kbd> look</div>
+    <div><kbd>F</kbd> or <kbd>Enter</kbd> steal / enter / exit a car</div>
+    <div><kbd>Space</kbd> jump · handbrake</div>
+    <div><kbd>Shift</kbd> sprint</div>
+    <div><kbd>H</kbd> horn · <kbd>R</kbd> radio · <kbd>C</kbd> camera</div>
+    <div><kbd>M</kbd> map · <kbd>P</kbd> pause · <kbd>T</kbd> time of day</div>
+    <div class="pad">Gamepad: left stick move · RT gas · LT brake · A handbrake · Y enter/exit</div>
+  </div>
+  <div class="foot">A first playable demo. Everything in it is hand-built from CC0 parts — see README.md.</div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="logo small">PAUSED</div>
+  <div class="menu">
+    <button id="btn-resume">▶ RESUME</button>
+    <button id="btn-quality">GRAPHICS: HIGH</button>
+    <button id="btn-sound">SOUND: ON</button>
+    <button id="btn-restart">↺ RESTART MISSION</button>
+  </div>
+  <div class="controls">
+    <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move / drive · <kbd>Mouse</kbd> look</div>
+    <div><kbd>F</kbd>/<kbd>Enter</kbd> steal / enter / exit · <kbd>Space</kbd> jump / handbrake · <kbd>Shift</kbd> sprint</div>
+    <div><kbd>H</kbd> horn · <kbd>R</kbd> radio · <kbd>C</kbd> camera · <kbd>M</kbd> map · <kbd>T</kbd> skip time</div>
+  </div>
+</div>
+
+<div id="bigmap" class="screen hidden">
+  <div class="mapwrap"><canvas id="mapcanvas" width="900" height="760"></canvas></div>
+  <div class="maphint"><kbd>M</kbd> close · <kbd>Esc</kbd> close</div>
+</div>
+
+<div id="wasted" class="screen hidden">
+  <div class="big" id="wasted-title">WASTED</div>
+  <div class="sub" id="wasted-sub"></div>
+</div>
+
+<div id="ending" class="screen hidden">
+  <div class="logo small" id="ending-title">MISSION PASSED</div>
+  <div class="stats" id="ending-stats"></div>
+  <div class="tease" id="ending-tease"></div>
+  <div class="menu">
+    <button id="btn-free">▶ KEEP PLAYING (FREE ROAM)</button>
+    <button id="btn-again">↺ PLAY AGAIN</button>
+  </div>
+</div>
+
+<script src="assets/packs/index.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>

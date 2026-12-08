@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Zoo of Everything</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f24; color: #fff; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; }
+  #stage, #stage canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2a1f5c, #0b0f24 70%); }
+  #loading h1 { font-size: 44px; letter-spacing: 4px; margin: 0 0 8px; color: #ffe08a; text-shadow: 0 0 24px rgba(255, 200, 90, .5); }
+  #loading p { margin: 0 0 22px; opacity: .8; }
+  #barWrap { width: 320px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); overflow: hidden; }
+  #bar { width: 0; height: 100%; background: linear-gradient(90deg, #62f4ff, #ff7ab8); transition: width .15s; }
+  #fade { position: fixed; inset: 0; background: #0b0f24; pointer-events: none; transition: opacity 1.2s; z-index: 5; }
+  #fade.off { opacity: 0; transition: opacity .5s; }
+  #cap { position: fixed; left: 22px; bottom: 20px; z-index: 4; max-width: min(520px, 62vw); padding: 14px 18px 12px; border-radius: 12px; background: rgba(10, 14, 34, .62); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(4px); pointer-events: none; }
+  #cap.alien { border-color: rgba(98, 244, 255, .55); box-shadow: 0 0 22px rgba(98, 244, 255, .18); }
+  #capTitle { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffd76a; }
+  #cap.alien #capTitle { color: #62f4ff; }
+  #capSub { font-style: italic; opacity: .8; margin-bottom: 8px; font-family: Georgia, serif; }
+  #cap p { margin: 3px 0; font-size: 14px; line-height: 1.3; }
+  #cap b { color: #9fb4ff; font-size: 11px; letter-spacing: 1px; margin-right: 6px; }
+  #cap.alien #capT2 { color: #ff9ccb; }
+  #top { position: fixed; top: 16px; left: 22px; right: 22px; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+  #mode { font-size: 12px; letter-spacing: 2px; padding: 6px 12px; border-radius: 20px; background: rgba(10, 14, 34, .6); border: 1px solid rgba(255,255,255,.18); }
+  #hint { font-size: 13px; opacity: .85; margin-top: 8px; text-shadow: 0 1px 3px #000; }
+  #sound { font-size: 20px; }
+  #bar2Wrap { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 4; background: rgba(255,255,255,.08); }
+  #bar2 { height: 100%; width: 0; background: linear-gradient(90deg, #ffd76a, #ff7ab8); }
+  body.walk #bar2Wrap { display: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="fade"></div>
+<div id="top"><div><div id="mode">GUIDED TOUR</div><div id="hint"></div></div><div id="sound">🔊</div></div>
+<div id="cap"><div id="capTitle"></div><div id="capSub"></div><p><b id="capL0">HOME</b><span id="capT0"></span></p><p><b id="capL1">EATS</b><span id="capT1"></span></p><p><b id="capL2">DANGER</b><span id="capT2"></span></p></div>
+<div id="bar2Wrap"><div id="bar2"></div></div>
+<div id="loading"><h1>THE ZOO OF EVERYTHING</h1><p>Waking the animals…</p><div id="barWrap"><div id="bar"></div></div></div>
+<script>
+(function () {
+  var names = ['giraffe', 'zebra', 'gazelle', 'elephant', 'penguin', 'crocodile', 'turtle', 'duck', 'flamingo', 'gorilla', 'chimp'];
+  var i = 0;
+  function next() {
+    if (i >= names.length) { var s = document.createElement('script'); s.src = 'assets/app.js'; document.body.appendChild(s); return; }
+    var s = document.createElement('script'); s.src = 'assets/models/' + names[i++] + '.js';
+    s.onload = next; s.onerror = function () { document.querySelector('#loading p').textContent = 'Could not load assets/models/' + names[i - 1] + '.js'; };
+    document.body.appendChild(s);
+  }
+  next();
+})();
+</script>
+</body>
+</html>

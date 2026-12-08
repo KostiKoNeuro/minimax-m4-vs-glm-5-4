@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calypso City — Episode 1: Duchess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220; --paper:#fff4e0; --sun:#ff8a3d; --sun2:#ffc46b; --teal:#0f3b4a; --pink:#ff3d8a;
+  --blue:#4d8dff; --red:#ff3b3b; --green:#7dffa8; --gold:#ffd166;
+  --font-display:'Bungee', Impact, 'Arial Black', sans-serif;
+  --font-hud:'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--paper);font-family:var(--font-hud);-webkit-user-select:none;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hidden{display:none !important}
+#hud{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 55%, rgba(5,8,20,.55) 100%);}
+#topbar{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;min-width:320px;max-width:760px}
+#objective{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 14px;background:linear-gradient(90deg, rgba(10,16,32,.85), rgba(10,16,32,.55));border-left:4px solid var(--gold);font-size:22px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+#objective .ico{color:var(--gold);font-size:16px}
+#objDist{color:var(--gold);font-weight:800;margin-left:6px;min-width:56px;text-align:right}
+#objective.flash{animation:objflash .5s ease}
+@keyframes objflash{0%{background-color:rgba(255,209,102,.9);color:#1a1200}100%{}}
+#hint{font-size:17px;font-weight:600;letter-spacing:.5px;color:rgba(255,244,224,.85);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#stars{position:absolute;top:16px;right:22px;display:flex;gap:4px;flex-direction:row-reverse}
+#stars .star{width:34px;height:34px;position:relative;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+#stars .star svg{width:100%;height:100%}
+#stars .star .fill{opacity:0;transition:opacity .2s}
+#stars .star.on .fill{opacity:1}
+#stars.evading .star.on .fill{animation:starblink .6s steps(2) infinite}
+@keyframes starblink{50%{opacity:.15}}
+#money{position:absolute;top:56px;right:26px;font-size:30px;font-weight:800;color:var(--green);text-shadow:0 2px 0 #063, 0 3px 6px rgba(0,0,0,.7);letter-spacing:.5px}
+#money.delta::after{content:attr(data-delta);position:absolute;right:0;top:34px;font-size:22px;color:var(--sun2);animation:rise 1.6s ease forwards}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+#mapwrap{position:absolute;left:22px;bottom:22px;width:196px;height:196px}
+#minimap{width:196px;height:196px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,244,224,.85), 0 6px 20px rgba(0,0,0,.6);background:#0a1a22}
+#speed{position:absolute;left:210px;bottom:8px;font-size:44px;font-weight:800;line-height:1;color:var(--paper);text-shadow:0 2px 0 rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.5)}
+#speed small{font-size:16px;font-weight:600;color:var(--sun2);margin-left:4px;letter-spacing:1px}
+#bars{position:absolute;left:210px;bottom:66px;width:140px;display:flex;flex-direction:column;gap:5px}
+.bar{height:7px;background:rgba(0,0,0,.55);border:1px solid rgba(255,244,224,.5);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;transform-origin:left;transition:transform .15s}
+#health i{background:linear-gradient(90deg,#37d67a,#7dffa8)}
+#carhealth i{background:linear-gradient(90deg,#ffb347,#ff8a3d)}
+#prompt{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);padding:7px 16px;background:rgba(8,12,24,.78);border:1px solid rgba(255,244,224,.35);border-radius:4px;font-size:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+#prompt b{display:inline-block;background:var(--paper);color:var(--ink);padding:0 8px;border-radius:3px;margin-right:8px;font-weight:800}
+#subtitle{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);width:min(820px,86vw);text-align:center;font-size:26px;font-weight:600;line-height:1.25;text-shadow:0 2px 0 rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.8);letter-spacing:.3px}
+#subtitle .who{display:block;font-size:15px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px;color:var(--sun2)}
+#subtitle .who.duchess{color:var(--pink)} #subtitle .who.police{color:var(--blue)} #subtitle .who.mother{color:#c9b6ff} #subtitle .who.voss{color:#ff6b6b}
+#radio{position:absolute;right:24px;bottom:24px;text-align:right;font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,244,224,.75);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#radio b{display:block;font-size:20px;color:var(--sun2);letter-spacing:2px}
+#radio .eq{display:inline-block;margin-left:8px;vertical-align:middle}
+#radio .eq span{display:inline-block;width:3px;background:var(--sun2);margin-left:2px;animation:eq .8s ease-in-out infinite alternate}
+#radio .eq span:nth-child(1){height:6px;animation-delay:-.2s} #radio .eq span:nth-child(2){height:12px;animation-delay:-.5s} #radio .eq span:nth-child(3){height:9px;animation-delay:-.1s} #radio .eq span:nth-child(4){height:14px;animation-delay:-.4s}
+@keyframes eq{to{transform:scaleY(.3)}}
+#ticker{position:absolute;right:24px;bottom:74px;max-width:380px;text-align:right;font-size:16px;font-weight:600;color:#bcd4ff;text-shadow:0 1px 3px rgba(0,0,0,.9);opacity:0;transition:opacity .3s}
+#ticker.show{opacity:1}
+#ticker .k{color:var(--blue);font-weight:800;letter-spacing:1px}
+#damageflash{position:absolute;inset:0;background:radial-gradient(ellipse at center, transparent 40%, rgba(255,40,40,.55) 100%);opacity:0;transition:opacity .25s}
+#camflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.letterbox{position:absolute;left:0;right:0;height:0;background:#000;transition:height .6s ease}
+.letterbox.top{top:0}.letterbox.bottom{bottom:0}
+#hud.cine .letterbox{height:11vh}
+#hud.cine #mapwrap,#hud.cine #stars,#hud.cine #money,#hud.cine #speed,#hud.cine #bars,#hud.cine #prompt,#hud.cine #topbar,#hud.cine #radio{opacity:0;transition:opacity .4s}
+#hud.cine #subtitle{bottom:12.5%}
+#choice{position:fixed;left:50%;top:58%;transform:translateX(-50%);display:flex;gap:14px;z-index:20}
+#choice button{pointer-events:auto;cursor:pointer;font-family:var(--font-hud);font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:12px 26px;background:rgba(8,12,24,.9);color:var(--paper);border:2px solid var(--sun);border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#choice button:hover{background:var(--sun);color:var(--ink)}
+#choice button .key{display:inline-block;background:var(--paper);color:var(--ink);padding:0 7px;margin-right:10px;border-radius:3px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;background:rgba(4,6,14,.92);text-align:center}
+#title{background:linear-gradient(180deg, rgba(10,14,40,.75), rgba(60,20,40,.85)), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px)}
+#title .kicker{font-size:18px;letter-spacing:6px;font-weight:700;color:var(--sun2);text-transform:uppercase}
+#title h1{font-family:var(--font-display);font-size:clamp(56px,11vw,150px);margin:0;line-height:.95;color:var(--paper);text-shadow:0 0 0 #000, 4px 4px 0 var(--pink), 8px 8px 0 rgba(0,0,0,.5);letter-spacing:-2px}
+#title h1 span{color:var(--sun)}
+#title .sub{font-size:26px;font-weight:700;letter-spacing:4px;color:var(--pink);text-transform:uppercase;margin-top:8px}
+#title .tag{margin-top:14px;font-size:20px;color:rgba(255,244,224,.8);max-width:640px;font-weight:500}
+#title .start{margin-top:36px;font-size:28px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--paper);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+#title .controls{margin-top:26px;display:grid;grid-template-columns:auto auto;gap:4px 26px;font-size:17px;color:rgba(255,244,224,.75);text-align:left}
+#title .controls b{color:var(--sun2);font-weight:800;letter-spacing:1px}
+#title .foot{position:absolute;bottom:16px;font-size:14px;letter-spacing:2px;color:rgba(255,244,224,.45);text-transform:uppercase}
+#card{background:transparent;pointer-events:none}
+#card .big{font-family:var(--font-display);font-size:clamp(60px,12vw,160px);color:var(--paper);text-shadow:5px 5px 0 var(--pink), 10px 10px 0 rgba(0,0,0,.6);opacity:0;transform:scale(.9);animation:cardin .5s ease forwards}
+#card .small{font-size:24px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--sun2);margin-top:10px;opacity:0;animation:fadein .6s .4s ease forwards}
+#card.dark{background:rgba(0,0,0,.6)}
+#card.busted .big{color:#bcd4ff;text-shadow:5px 5px 0 var(--blue), 10px 10px 0 rgba(0,0,0,.6)}
+#card.wasted .big{color:#ffb3b3;text-shadow:5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.6)}
+@keyframes cardin{to{opacity:1;transform:scale(1)}}
+@keyframes fadein{to{opacity:1}}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s;z-index:25}
+#pause .box{background:rgba(8,12,24,.95);border:1px solid rgba(255,244,224,.25);padding:30px 44px;min-width:420px}
+#pause h2{font-family:var(--font-display);font-size:40px;margin:0 0 10px;color:var(--sun)}
+#pause .menu{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+#pause button{pointer-events:auto;cursor:pointer;font-family:var(--font-hud);font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;background:transparent;color:var(--paper);border:1px solid rgba(255,244,224,.4);text-align:left}
+#pause button:hover{background:var(--paper);color:var(--ink)}
+#pause .settings{display:grid;grid-template-columns:1fr auto;gap:8px 20px;font-size:19px;text-align:left;margin-top:6px}
+#pause .settings label{font-weight:600;letter-spacing:1px}
+#pause select{pointer-events:auto;font-family:var(--font-hud);font-size:18px;background:#101828;color:var(--paper);border:1px solid rgba(255,244,224,.4);padding:2px 6px}
+#pause .keys{font-size:16px;color:rgba(255,244,224,.7);line-height:1.5;text-align:left;columns:2;column-gap:30px;margin-top:6px}
+#pause .keys b{color:var(--sun2)}
+#bigmap{background:rgba(4,6,14,.9)}
+#bigmap canvas{max-width:86vw;max-height:86vh;border:2px solid rgba(255,244,224,.6);box-shadow:0 0 60px rgba(0,0,0,.8)}
+#bigmap .cap{margin-top:8px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:var(--sun2)}
+#loading{background:#070a14;z-index:40}
+#loading .logo{font-family:var(--font-display);font-size:clamp(40px,7vw,90px);color:var(--paper);text-shadow:4px 4px 0 var(--pink)}
+#loading .bar{width:320px;height:6px;background:rgba(255,244,224,.15);margin-top:26px;border-radius:3px;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--sun2));transition:width .2s}
+#loading .status{margin-top:12px;font-size:16px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,244,224,.6)}
+#stats{position:fixed;left:10px;top:10px;font:12px/1.4 monospace;color:#9f9;z-index:50;background:rgba(0,0,0,.5);padding:4px 8px;white-space:pre;display:none;pointer-events:none}
+#fps{position:fixed;right:10px;top:10px;font:12px monospace;color:#9f9;z-index:50;background:rgba(0,0,0,.5);padding:2px 6px;display:none;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud" class="hidden">
+  <div id="vignette"></div>
+  <div id="topbar">
+    <div id="objective"><span class="ico">◆</span><span id="objText">Objective</span><span id="objDist"></span></div>
+    <div id="hint"></div>
+  </div>
+  <div id="stars"></div>
+  <div id="money">$0</div>
+  <div id="mapwrap"><canvas id="minimap" width="392" height="392"></canvas></div>
+  <div id="bars"><div class="bar" id="health"><i></i></div><div class="bar" id="carhealth"><i></i></div></div>
+  <div id="speed"></div>
+  <div id="prompt"></div>
+  <div id="subtitle"></div>
+  <div id="radio"></div>
+  <div id="ticker"></div>
+  <div id="damageflash"></div>
+  <div id="camflash"></div>
+  <div class="letterbox top"></div><div class="letterbox bottom"></div>
+</div>
+<div id="choice" class="hidden"></div>
+<div id="fade"></div>
+<div id="card" class="screen hidden"></div>
+<div id="title" class="screen hidden">
+  <div class="kicker">A sunset crime story</div>
+  <h1>CALYPSO<br><span>CITY</span></h1>
+  <div class="sub">Episode 1 · Duchess</div>
+  <div class="tag">Nico Reyes owes the wrong people. The car he's about to steal owes nobody anything.</div>
+  <div class="start">Click to start</div>
+  <div class="controls">
+    <div><b>W A S D</b> move / drive</div><div><b>Mouse</b> look around</div>
+    <div><b>F</b> steal / enter / exit car</div><div><b>Shift</b> sprint · handbrake</div>
+    <div><b>Space</b> jump · handbrake</div><div><b>H</b> horn &nbsp; <b>Tab</b> map &nbsp; <b>Esc</b> pause</div>
+  </div>
+  <div class="foot">Demo build · headphones recommended</div>
+</div>
+<div id="pause" class="screen hidden">
+  <div class="box">
+    <h2>PAUSED</h2>
+    <div class="menu">
+      <button id="btnResume">Resume</button>
+      <button id="btnRestart">Restart chapter</button>
+      <button id="btnQuit">Quit to title</button>
+    </div>
+    <div class="settings">
+      <label>Graphics</label><select id="selQuality"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <label>Sound</label><select id="selSound"><option value="on">On</option><option value="off">Off</option></select>
+      <label>Voice</label><select id="selVoice"><option value="on">On</option><option value="off">Off</option></select>
+      <label>Invert look</label><select id="selInvert"><option value="off">Off</option><option value="on">On</option></select>
+    </div>
+    <div class="keys">
+      <div><b>W A S D</b> move / drive</div><div><b>Mouse</b> / <b>Arrows</b> look</div><div><b>Shift</b> sprint · handbrake</div><div><b>Space</b> jump · handbrake</div>
+      <div><b>F</b> / <b>E</b> steal car · exit</div><div><b>H</b> horn</div><div><b>C</b> camera</div><div><b>Tab</b> map &nbsp; <b>M</b> mute</div>
+    </div>
+  </div>
+</div>
+<div id="bigmap" class="screen hidden"><canvas id="mapcanvas" width="1024" height="1024"></canvas><div class="cap">Calypso City</div></div>
+<div id="loading" class="screen"><div class="logo">CALYPSO CITY</div><div class="bar"><i></i></div><div class="status" id="loadStatus">Loading</div></div>
+<div id="stats"></div><div id="fps"></div>
+<script src="assets/models.js"></script>
+<script type="module">
+/*__GAME__*/
+</script>
+</body>
+</html>
