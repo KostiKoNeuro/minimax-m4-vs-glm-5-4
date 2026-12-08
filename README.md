@@ -3,6 +3,7 @@
 Two new Chinese models, the same prompts, both working as agents inside Claude Code. One prompt per test, a limit of $10 and 3 hours.
 
 **▶ Play in your browser:** https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/
+**🎬 Video (Russian):** https://youtu.be/4n69UCCpn0Y
 **📊 Model ratings of the channel:** https://rating.kostya.app
 **💬 Telegram:** https://t.me/kostik_neuro
 

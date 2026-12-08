@@ -13,6 +13,7 @@ STYLE = YT / "Qwen4 vs Hydrogen" / "github - qwen4-vs-hydrogen"
 SET = YT / "1.Все инструкции" / "Декабрь" / "Декабрь сравнения"
 REPO = "https://github.com/KostiKoNeuro/minimax-m4-vs-glm-5-4"
 SITE = "https://kostikoneuro.github.io/minimax-m4-vs-glm-5-4/"
+VIDEO = "https://youtu.be/4n69UCCpn0Y"
 
 # класс q — MiniMax (синий), h — GLM (бирюзовый): стили взяты со страницы прошлой дуэли
 M = {"q": {"name": "MiniMax M4", "maker": "MiniMax"}, "h": {"name": "GLM-5.4", "maker": "Zhipu AI"}}
@@ -278,6 +279,7 @@ def page():
   </a>
   <nav class="chips">
     <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    <a class="chip" href="{VIDEO}" target="_blank" rel="noopener">&#9654; {rl("Ролик", "Video")}</a>
     <a class="chip" href="https://t.me/kostik_neuro" target="_blank" rel="noopener"><img src="media/icons/plane.png" alt="">Telegram</a>
     <a class="chip" href="{REPO}" target="_blank" rel="noopener"><img src="media/icons/folder.png" alt="">GitHub</a>
   </nav>
@@ -313,6 +315,7 @@ README = f"""# MiniMax M4 vs GLM-5.4: snow tube, GTA, bot battle, alien zoo
 Two new Chinese models, the same prompts, both working as agents inside Claude Code. One prompt per test, a limit of $10 and 3 hours.
 
 **▶ Play in your browser:** {SITE}
+**🎬 Video (Russian):** {VIDEO}
 **📊 Model ratings of the channel:** https://rating.kostya.app
 **💬 Telegram:** https://t.me/kostik_neuro
 
