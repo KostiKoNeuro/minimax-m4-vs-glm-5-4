@@ -39,3 +39,9 @@ Time is the model's working time, estimated from the logs. Cost is from the toke
 GLM-5.4 got two fixes in the GTA test (the hero locked inside a garage). MiniMax M4 got one in GTA (wheels and a black screen) and one in the zoo (the game did not start). Fixes are included in the time and cost of their test. No code was edited by hand in the games; for the browser battle both bot files are only wrapped in a function so they can run on one page.
 
 Third-party assets and licences are listed in the README of each game folder.
+
+## License · Лицензия
+
+© 2026 Ботанутый Костя. All rights reserved. Play and read the code freely; copying, re-uploading the games to other sites (Yandex Games, Poki, CrazyGames, itch.io…) or selling them needs written permission. Details and third-party licenses: [LICENSE](LICENSE). Original: https://rating.kostya.app
+
+Играть и смотреть код можно; копировать, перезаливать игры на другие площадки и продавать — только с письменного разрешения. Подробно: [LICENSE](LICENSE).
